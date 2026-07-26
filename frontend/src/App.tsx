@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 
 // ─── GMR Logo SVG ────────────────────────────────────────────────────────────
 function GmrLogo({ size = 48, light = false }: { size?: number; light?: boolean }) {
-  const fg = light ? '#FAF8F4' : '#1B4332'
+  // const fg = light ? '#FAF8F4' : '#1B4332'
   const gold = '#C8973A'
   const bgFill = light ? 'rgba(255,255,255,0.12)' : '#1B4332'
   const textFill = light ? '#FAF8F4' : '#FAF8F4'
