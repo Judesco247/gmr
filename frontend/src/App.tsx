@@ -248,7 +248,7 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
               { value: '80+', label: 'Active Members' },
               { value: '10', label: 'Empowerment Programs' },
               { value: '20+', label: 'Member Businesses' },
-              { value: '5', label: 'Annual Programs' },
+              { value: '6', label: 'Annual Programs' },
             ].map(stat => (
               <div key={stat.label}>
                 <div className="font-serif text-3xl font-700 text-[#e4e406]">{stat.value}</div>
