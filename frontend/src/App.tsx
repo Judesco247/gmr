@@ -1,55 +1,75 @@
 import { useState, useEffect } from 'react'
+import gmrLogoImg from './assets/gmr_logo.png'
 
 // ─── GMR Logo SVG ────────────────────────────────────────────────────────────
 function GmrLogo({ size = 48, light = false }: { size?: number; light?: boolean }) {
-  // const fg = light ? '#FAF8F4' : '#1B4332'
-  const gold = '#C8973A'
-  const bgFill = light ? 'rgba(255,255,255,0.12)' : '#1B4332'
-  const textFill = light ? '#FAF8F4' : '#FAF8F4'
   return (
-    <svg
+    <img
+      src={gmrLogoImg}
+      alt="Great Minds Reunited logo"
       width={size}
       height={size}
-      viewBox="0 0 120 120"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-label="Great Minds Reunited logo"
-    >
-      {/* Outer ring */}
-      <circle cx="60" cy="60" r="58" fill={bgFill} stroke={gold} strokeWidth="2.5" />
-      {/* Inner decorative ring */}
-      <circle cx="60" cy="60" r="50" fill="none" stroke={gold} strokeWidth="0.8" strokeDasharray="3 4" />
-      {/* GMR monogram */}
-      <text
-        x="60"
-        y="68"
-        textAnchor="middle"
-        fontFamily="'Playfair Display', Georgia, serif"
-        fontWeight="700"
-        fontSize="32"
-        fill={textFill}
-        letterSpacing="1"
-      >
-        GMR
-      </text>
-      {/* Bottom tagline arc — simulated with straight text */}
-      <text
-        x="60"
-        y="86"
-        textAnchor="middle"
-        fontFamily="'DM Sans', sans-serif"
-        fontWeight="400"
-        fontSize="7"
-        fill={gold}
-        letterSpacing="3"
-      >
-        EST · 2024
-      </text>
-      {/* Top laurel line */}
-      <line x1="30" y1="42" x2="90" y2="42" stroke={gold} strokeWidth="0.6" />
-    </svg>
+      style={{
+        display: 'block',
+        opacity: light ? 0.92 : 1, // optional: subtle treatment for the "light" variant
+      }}
+    />
   )
 }
+
+// export default GmrLogo
+
+
+
+// function GmrLogo({ size = 48, light = false }: { size?: number; light?: boolean }) {
+//   // const fg = light ? '#FAF8F4' : '#1B4332'
+//   const gold = '#e4e406'
+//   const bgFill = light ? 'rgba(255,255,255,0.12)' : '#138C32'
+//   const textFill = light ? '#FAF8F4' : '#FAF8F4'
+//   return (
+//     <svg
+//       width={size}
+//       height={size}
+//       viewBox="0 0 120 120"
+//       fill="none"
+//       xmlns="http://www.w3.org/2000/svg"
+//       aria-label="Great Minds Reunited logo"
+//     >
+//       {/* Outer ring */}
+//       <circle cx="60" cy="60" r="58" fill={bgFill} stroke={gold} strokeWidth="2.5" />
+//       {/* Inner decorative ring */}
+//       <circle cx="60" cy="60" r="50" fill="none" stroke={gold} strokeWidth="0.8" strokeDasharray="3 4" />
+//       {/* GMR monogram */}
+//       <text
+//         x="60"
+//         y="68"
+//         textAnchor="middle"
+//         fontFamily="'Playfair Display', Georgia, serif"
+//         fontWeight="700"
+//         fontSize="32"
+//         fill={textFill}
+//         letterSpacing="1"
+//       >
+//         GMR
+//       </text>
+//       {/* Bottom tagline arc — simulated with straight text */}
+//       <text
+//         x="60"
+//         y="86"
+//         textAnchor="middle"
+//         fontFamily="'DM Sans', sans-serif"
+//         fontWeight="400"
+//         fontSize="7"
+//         fill={gold}
+//         letterSpacing="3"
+//       >
+//         EST · 2024
+//       </text>
+//       {/* Top laurel line */}
+//       <line x1="30" y1="42" x2="90" y2="42" stroke={gold} strokeWidth="0.6" />
+//     </svg>
+//   )
+// }
 
 // ─── Navigation ──────────────────────────────────────────────────────────────
 type Page = 'home' | 'about' | 'empowerment' | 'businesses' | 'gallery' | 'talks'
@@ -85,10 +105,10 @@ function Nav({ current, onNav }: { current: Page; onNav: (p: Page) => void }) {
           onClick={() => { onNav('home'); setMenuOpen(false) }}
           className="flex items-center gap-3 group"
         >
-          <GmrLogo size={40} light={!scrolled && current === 'home'} />
+          <GmrLogo size={100} light={!scrolled && current === 'home'} />
           <div className={`hidden sm:block transition-colors duration-300 ${!scrolled && current === 'home' ? 'text-white' : 'text-[#1B4332]'}`}>
             <div className="font-serif font-700 text-sm leading-tight">Great Minds</div>
-            <div className="font-serif font-400 text-xs text-[#C8973A] tracking-widest uppercase">Reunited</div>
+            <div className="font-serif font-400 text-xs text-[#e4e406] tracking-widest uppercase">Reunited</div>
           </div>
         </button>
 
@@ -100,10 +120,10 @@ function Nav({ current, onNav }: { current: Page; onNav: (p: Page) => void }) {
                 onClick={() => onNav(item.id)}
                 className={`px-4 py-2 text-sm font-medium tracking-wide transition-all duration-200 rounded-full ${
                   current === item.id
-                    ? 'bg-[#1B4332] text-white'
+                    ? 'bg-[#138C32] text-[#e4e406]'
                     : scrolled || current !== 'home'
-                    ? 'text-[#1A1612] hover:text-[#1B4332] hover:bg-[#1B4332]/8'
-                    : 'text-white/90 hover:text-white hover:bg-white/15'
+                    ? 'text-[#138C32] hover:text-[#e4e406] hover:bg-[#138C32]'
+                    : 'text-[#e4e406] hover:text-[#e4e406] hover:bg-[#138C32]'
                 }`}
               >
                 {item.label}
@@ -115,7 +135,7 @@ function Nav({ current, onNav }: { current: Page; onNav: (p: Page) => void }) {
         {/* Join CTA */}
         <button
           onClick={() => onNav('about')}
-          className="hidden lg:block px-5 py-2.5 bg-[#C8973A] text-white text-sm font-medium rounded-full hover:bg-[#B5842E] transition-colors duration-200"
+          className="hidden lg:block px-5 py-2.5 bg-[#e4e406] text-[#138C32] text-sm font-medium rounded-full hover:bg-[#138C32] hover:text-[#e4e406] transition-colors duration-200"
         >
           Join GMR
         </button>
@@ -123,7 +143,7 @@ function Nav({ current, onNav }: { current: Page; onNav: (p: Page) => void }) {
         {/* Mobile hamburger */}
         <button
           onClick={() => setMenuOpen(m => !m)}
-          className={`lg:hidden p-2 ${!scrolled && current === 'home' ? 'text-white' : 'text-[#1B4332]'}`}
+          className={`lg:hidden p-2 ${!scrolled && current === 'home' ? 'text-[#e4e406]' : 'text-[#138C32]'}`}
           aria-label="Toggle menu"
         >
           <div className="w-5 space-y-1.5">
@@ -142,14 +162,14 @@ function Nav({ current, onNav }: { current: Page; onNav: (p: Page) => void }) {
               key={item.id}
               onClick={() => { onNav(item.id); setMenuOpen(false) }}
               className={`block w-full text-left px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
-                current === item.id ? 'bg-[#1B4332] text-white' : 'text-[#1A1612] hover:bg-[#F0EBE0]'
+                current === item.id ? 'bg-[#138C32] text-[#e4e406]' : 'text-[#138C32] hover:bg-[#e4e406]'
               }`}
             >
               {item.label}
             </button>
           ))}
           <div className="pt-2">
-            <button className="w-full px-5 py-3 bg-[#C8973A] text-white text-sm font-medium rounded-full hover:bg-[#B5842E] transition-colors">
+            <button className="w-full px-5 py-3 bg-[#e4e406] text-[#138C32] text-sm font-medium rounded-full hover:bg-[#138C32] hover:text-[#e4e406] transition-colors">
               Join GMR
             </button>
           </div>
@@ -167,13 +187,13 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Background image with overlay */}
         <div className="absolute inset-0">
-          <img
+          {/* <img
             src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600&h=1000&fit=crop&auto=format"
             alt=""
             aria-hidden="true"
             className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#1B4332]/88 via-[#1B4332]/75 to-[#0D2B1F]/90" />
+          /> */}
+          <div className="absolute inset-0 bg-gradient-to-br from-[#138C32]/88 via-[#138C32]/75 to-[#138C32]/90" />
           {/* Decorative grain overlay */}
           <div className="absolute inset-0 opacity-20 mix-blend-overlay"
             style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\' opacity=\'1\'/%3E%3C/svg%3E")' }}
@@ -182,28 +202,29 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
 
         <div className="relative z-10 text-center px-6 max-w-5xl mx-auto pt-20 lg:pt-24">
           <div className="flex justify-center mb-8">
-            <GmrLogo size={100} light />
+            <GmrLogo size={200} light />
           </div>
-          <p className="text-[#C8973A] font-mono text-xs tracking-[0.4em] uppercase mb-5">
-            Secondary School Alumni Network
+          <p className="text-[#e4e406] font-mono text-xs tracking-[0.4em] uppercase mb-5">
+            Sanngo Secondary School Agege<br />
+              <em className="italic font-400">(2005 Alumni Network)</em>
           </p>
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-900 text-white leading-[1.05] mb-6">
             Great Minds<br />
-            <em className="italic font-600 text-[#E8B85C]">Reunited</em>
+            <em className="italic font-600 text-[#e4e406]">Reunited</em>
           </h1>
           <p className="text-white/75 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
-            Where alumni reconnect, businesses flourish, and our community grows stronger together. Building bridges between our shared past and a brighter collective future.
+            Where 2025 alumni reconnect, businesses flourish, and our community grows stronger together. Building bridges between our shared past and a brighter collective future.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
               onClick={() => onNav('about')}
-              className="px-8 py-4 bg-[#C8973A] text-white font-medium text-sm tracking-wide rounded-full hover:bg-[#B5842E] transition-all duration-200 hover:shadow-lg hover:shadow-[#C8973A]/30"
+              className="px-8 py-4 bg-[#e4e406] text-[#138C32] font-medium text-sm tracking-wide rounded-full hover:bg-[#138C32] hover:text-[#e4e406] transition-all duration-200 hover:shadow-lg hover:shadow-[#C8973A]/30"
             >
               Discover Our Story
             </button>
             <button
               onClick={() => onNav('businesses')}
-              className="px-8 py-4 bg-white/12 text-white border border-white/30 font-medium text-sm tracking-wide rounded-full hover:bg-white/20 transition-all duration-200 backdrop-blur-sm"
+              className="px-8 py-4 bg-[#138C32] text-[#e4e406] border border-white/30 font-medium text-sm tracking-wide rounded-full hover:bg-[#e4e406] hover:text-[#138C32] transition-all duration-200 backdrop-blur-sm"
             >
               Member Businesses →
             </button>
@@ -220,17 +241,17 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
       </section>
 
       {/* Stats bar */}
-      <section className="bg-[#1B4332] py-8">
+      <section className="bg-[#138C32] py-8">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             {[
-              { value: '240+', label: 'Active Members' },
-              { value: '18', label: 'Graduating Classes' },
-              { value: '60+', label: 'Member Businesses' },
-              { value: '12', label: 'Annual Programs' },
+              { value: '80+', label: 'Active Members' },
+              { value: '10', label: 'Empowerment Programs' },
+              { value: '20+', label: 'Member Businesses' },
+              { value: '5', label: 'Annual Programs' },
             ].map(stat => (
               <div key={stat.label}>
-                <div className="font-serif text-3xl font-700 text-[#C8973A]">{stat.value}</div>
+                <div className="font-serif text-3xl font-700 text-[#e4e406]">{stat.value}</div>
                 <div className="text-white/60 text-xs tracking-widest uppercase font-mono mt-1">{stat.label}</div>
               </div>
             ))}
@@ -242,8 +263,8 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
           <div>
-            <p className="text-[#C8973A] font-mono text-xs tracking-[0.35em] uppercase mb-4">Our Purpose</p>
-            <h2 className="font-serif text-4xl lg:text-5xl font-700 text-[#1B4332] leading-tight mb-6">
+            <p className="text-[#e4e406] font-mono text-xs tracking-[0.35em] uppercase mb-4">Our Purpose</p>
+            <h2 className="font-serif text-4xl lg:text-5xl font-700 text-[#138C32] leading-tight mb-6">
               Connecting alumni<br />
               <em className="italic font-400">across generations</em>
             </h2>
@@ -255,7 +276,7 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
             </p>
             <button
               onClick={() => onNav('about')}
-              className="inline-flex items-center gap-2 text-[#1B4332] font-medium border-b-2 border-[#C8973A] pb-1 hover:text-[#C8973A] transition-colors"
+              className="inline-flex items-center gap-2 text-[#138C32] font-medium border-b-2 border-[#e4e406] pb-1 hover:text-[#e4e406] transition-colors"
             >
               Read our full story
               <span>→</span>
@@ -270,9 +291,9 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
               />
             </div>
             {/* Floating accent card */}
-            <div className="absolute -bottom-6 -left-6 bg-[#C8973A] text-white p-5 rounded-xl shadow-xl">
-              <div className="font-serif text-2xl font-700">GMR</div>
-              <div className="text-xs text-white/80 mt-1 tracking-wider">Great Minds Reunited</div>
+            <div className="absolute -bottom-6 -left-6 bg-[#e4e406] text-white p-5 rounded-xl shadow-xl">
+              <div className="font-serif text-2xl text-[#138C32] font-700">GMR</div>
+              <div className="text-xs text-[#138C32] mt-1 tracking-wider">Great Minds Reunited</div>
             </div>
           </div>
         </div>
@@ -282,15 +303,15 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
       <section className="py-20 bg-[#F0EBE0] px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-[#C8973A] font-mono text-xs tracking-[0.35em] uppercase mb-3">What We Offer</p>
-            <h2 className="font-serif text-4xl font-700 text-[#1B4332]">Pillars of Our Community</h2>
+            <p className="text-[#e4e406] font-mono text-xs tracking-[0.35em] uppercase mb-3">What We Offer</p>
+            <h2 className="font-serif text-4xl font-700 text-[#138C32]">Pillars of Our Community</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               {
                 icon: '🎓',
                 title: 'Empowerment Programs',
-                desc: 'Skills training, mentorship, and professional development initiatives designed to uplift every member.',
+                desc: 'Skills training, mentorship, financial support and professional development initiatives designed to uplift every member.',
                 page: 'empowerment' as Page,
               },
               {
@@ -302,7 +323,7 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
               {
                 icon: '🤝',
                 title: 'Alumni Network',
-                desc: 'Stay connected with classmates from every graduating year through our events, reunions, and digital community.',
+                desc: 'Stay connected with classmates from every GMRians through our events, reunions, and digital community.',
                 page: 'about' as Page,
               },
             ].map(card => (
@@ -312,11 +333,11 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
                 className="text-left bg-white p-8 rounded-2xl border border-[#DDD5C4] hover:border-[#1B4332] hover:shadow-lg transition-all duration-300 group"
               >
                 <div className="text-4xl mb-5">{card.icon}</div>
-                <h3 className="font-serif text-xl font-600 text-[#1B4332] mb-3 group-hover:text-[#C8973A] transition-colors">
+                <h3 className="font-serif text-xl font-600 text-[#1B4332] mb-3 group-hover:text-[#138C32] transition-colors">
                   {card.title}
                 </h3>
                 <p className="text-[#6B6355] text-sm leading-relaxed">{card.desc}</p>
-                <div className="mt-5 text-[#C8973A] text-sm font-medium">Learn more →</div>
+                <div className="mt-5 text-[#e4e406] text-sm font-medium">Learn more →</div>
               </button>
             ))}
           </div>
@@ -324,13 +345,13 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
       </section>
 
       {/* Testimonial */}
-      <section className="py-24 px-6 bg-[#1B4332]">
+      <section className="py-24 px-6 bg-[#138C32]">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="text-[#C8973A] text-5xl mb-8 font-serif">"</div>
+          <div className="text-[#e4e406] text-5xl mb-8 font-serif">"</div>
           <blockquote className="font-serif text-2xl lg:text-3xl font-400 italic text-white/90 leading-relaxed mb-8">
             Being part of GMR gave me not just connections, but a genuine support system. Two of my biggest clients today are fellow alumni. This network is real.
           </blockquote>
-          <div className="text-[#C8973A] font-mono text-xs tracking-widest uppercase">
+          <div className="text-[#e4e406] font-mono text-xs tracking-widest uppercase">
             Adaeze Okonkwo — Class of 2008, Founder of Apex Logistics
           </div>
         </div>
@@ -341,10 +362,10 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
         <div className="max-w-7xl mx-auto">
           <div className="flex items-end justify-between mb-10">
             <div>
-              <p className="text-[#C8973A] font-mono text-xs tracking-[0.35em] uppercase mb-2">Calendar</p>
-              <h2 className="font-serif text-3xl font-700 text-[#1B4332]">Upcoming Events</h2>
+              <p className="text-[#e4e406] font-mono text-xs tracking-[0.35em] uppercase mb-2">Calendar</p>
+              <h2 className="font-serif text-3xl font-700 text-[#138C32]">Upcoming Events</h2>
             </div>
-            <button className="text-sm text-[#1B4332] font-medium border-b border-[#1B4332] hover:text-[#C8973A] hover:border-[#C8973A] transition-colors hidden sm:block">
+            <button className="text-sm text-[#138C32] font-medium border-b border-[#138C32] hover:text-[#e4e406] hover:border-[#e4e406] transition-colors hidden sm:block">
               View all events →
             </button>
           </div>
@@ -353,39 +374,39 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
               {
                 date: 'Aug 15, 2026',
                 title: 'Annual GMR Reunion Dinner',
-                location: 'Transcorp Hilton, Abuja',
+                location: 'To be Decided',
                 type: 'Social',
               },
               {
                 date: 'Sep 6, 2026',
                 title: 'Youth Empowerment Summit',
-                location: 'Virtual + Lagos Hub',
+                location: 'Virtual',
                 type: 'Empowerment',
               },
               {
                 date: 'Oct 3, 2026',
                 title: 'Business Networking Fair',
-                location: 'Lagos State Exhibition Centre',
+                location: 'To be Decided',
                 type: 'Business',
               },
             ].map(event => (
               <div
                 key={event.title}
-                className="flex gap-4 p-6 bg-white rounded-xl border border-[#DDD5C4] hover:border-[#1B4332] transition-all duration-200 group cursor-pointer"
+                className="flex gap-4 p-6 bg-white rounded-xl border border-[#e4e406] hover:border-[#138C32] transition-all duration-200 group cursor-pointer"
               >
                 <div className="shrink-0 w-14 text-center">
-                  <div className="bg-[#1B4332] text-white text-xs font-mono rounded-t-lg py-1">
+                  <div className="bg-[#138C32] text-[#e4e406] text-xs font-mono rounded-t-lg py-1">
                     {event.date.split(' ')[0].slice(0, 3).toUpperCase()}
                   </div>
-                  <div className="bg-[#F0EBE0] text-[#1B4332] text-xl font-serif font-700 rounded-b-lg py-2">
+                  <div className="bg-[#F0EBE0] text-[#138C32] text-xl font-serif font-700 rounded-b-lg py-2">
                     {event.date.split(' ')[1].replace(',', '')}
                   </div>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className="inline-block text-[10px] font-mono tracking-widest text-[#C8973A] uppercase mb-1">
+                  <span className="inline-block text-[10px] font-mono tracking-widest text-[#e4e406] uppercase mb-1">
                     {event.type}
                   </span>
-                  <h4 className="font-serif font-600 text-[#1B4332] text-sm leading-snug mb-1 group-hover:text-[#C8973A] transition-colors">
+                  <h4 className="font-serif font-600 text-[#138C32] text-sm leading-snug mb-1 group-hover:text-[#e4e406] transition-colors">
                     {event.title}
                   </h4>
                   <p className="text-[#6B6355] text-xs">{event.location}</p>
@@ -413,7 +434,7 @@ function AboutPage() {
   return (
     <div className="pt-20">
       {/* Hero */}
-      <section className="relative py-28 px-6 bg-[#1B4332] overflow-hidden">
+      <section className="relative py-28 px-6 bg-[#138C32] overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <img
             src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1400&h=600&fit=crop&auto=format"
@@ -422,7 +443,7 @@ function AboutPage() {
           />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <p className="text-[#C8973A] font-mono text-xs tracking-[0.4em] uppercase mb-4">Our Story</p>
+          <p className="text-[#e4e406] font-mono text-xs tracking-[0.4em] uppercase mb-4">Our Story</p>
           <h1 className="font-serif text-5xl lg:text-6xl font-700 text-white mb-6">About Us</h1>
           <p className="text-white/70 text-lg leading-relaxed max-w-2xl mx-auto">
             Founded on the bonds forged in the classrooms and hallways of our beloved secondary school, GMR is more than an alumni group — it is a movement.
@@ -434,8 +455,8 @@ function AboutPage() {
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-start">
           <div>
-            <p className="text-[#C8973A] font-mono text-xs tracking-[0.35em] uppercase mb-4">Our History</p>
-            <h2 className="font-serif text-4xl font-700 text-[#1B4332] mb-6 leading-tight">
+            <p className="text-[#e4e406] font-mono text-xs tracking-[0.35em] uppercase mb-4">Our History</p>
+            <h2 className="font-serif text-4xl font-700 text-[#138C32] mb-6 leading-tight">
               How Great Minds<br />
               <em className="italic font-400">came together</em>
             </h2>
@@ -461,12 +482,12 @@ function AboutPage() {
             ].map(item => (
               <div key={item.year + item.title} className="flex gap-4">
                 <div className="shrink-0">
-                  <div className="w-12 h-12 bg-[#1B4332] rounded-full flex items-center justify-center">
-                    <span className="text-[#C8973A] font-mono text-[10px] font-500">{item.year}</span>
+                  <div className="w-12 h-12 bg-[#138C32] rounded-full flex items-center justify-center">
+                    <span className="text-[#e4e406] font-mono text-[10px] font-500">{item.year}</span>
                   </div>
                 </div>
                 <div className="pt-2 border-l border-[#DDD5C4] pl-4 pb-4">
-                  <h4 className="font-serif font-600 text-[#1B4332] mb-1">{item.title}</h4>
+                  <h4 className="font-serif font-600 text-[#138C32] mb-1">{item.title}</h4>
                   <p className="text-[#6B6355] text-sm">{item.desc}</p>
                 </div>
               </div>
@@ -479,20 +500,20 @@ function AboutPage() {
       <section className="py-20 bg-[#F0EBE0] px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-[#1B4332] p-8 rounded-2xl">
-              <div className="text-[#C8973A] font-mono text-xs tracking-widest uppercase mb-4">Mission</div>
+            <div className="bg-[#138C32] p-8 rounded-2xl">
+              <div className="text-[#e4e406] font-mono text-xs tracking-widest uppercase mb-4">Mission</div>
               <p className="text-white/90 font-serif text-lg leading-relaxed italic">
                 "To unite, empower, and inspire alumni of our secondary school through meaningful connections, mutual support, and impactful programs."
               </p>
             </div>
             <div className="bg-white p-8 rounded-2xl border border-[#DDD5C4]">
-              <div className="text-[#C8973A] font-mono text-xs tracking-widest uppercase mb-4">Vision</div>
-              <p className="text-[#1B4332] font-serif text-lg leading-relaxed italic">
+              <div className="text-[#e4e406] font-mono text-xs tracking-widest uppercase mb-4">Vision</div>
+              <p className="text-[#138C32] font-serif text-lg leading-relaxed italic">
                 "A thriving, self-sustaining alumni community that serves as a catalyst for individual success and collective progress."
               </p>
             </div>
-            <div className="bg-[#C8973A] p-8 rounded-2xl">
-              <div className="text-white/70 font-mono text-xs tracking-widest uppercase mb-4">Core Values</div>
+            <div className="bg-[#e4e406] p-8 rounded-2xl">
+              <div className="text-[#138C32] font-mono text-xs tracking-widest uppercase mb-4">Core Values</div>
               <ul className="space-y-2 text-white font-serif text-sm">
                 {['Unity & Brotherhood', 'Excellence & Integrity', 'Mutual Empowerment', 'Community Service', 'Innovation'].map(v => (
                   <li key={v} className="flex items-center gap-2">
@@ -510,8 +531,8 @@ function AboutPage() {
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-[#C8973A] font-mono text-xs tracking-[0.35em] uppercase mb-3">Leadership</p>
-            <h2 className="font-serif text-4xl font-700 text-[#1B4332]">Executive Admins & Founding Members</h2>
+            <p className="text-[#e4e406] font-mono text-xs tracking-[0.35em] uppercase mb-3">Leadership</p>
+            <h2 className="font-serif text-4xl font-700 text-[#138C32]">Executive Admins & Founding Members</h2>
             <p className="text-[#6B6355] mt-3 max-w-lg mx-auto">
               Our elected executives serve two-year terms and are drawn from across our graduating classes.
             </p>
@@ -523,10 +544,10 @@ function AboutPage() {
                   <img
                     src={exec.img}
                     alt={exec.name}
-                    className="w-full h-full rounded-full object-cover ring-4 ring-[#F0EBE0] group-hover:ring-[#C8973A] transition-all duration-300"
+                    className="w-full h-full rounded-full object-cover ring-4 ring-[#F0EBE0] group-hover:ring-[#138C32] transition-all duration-300"
                   />
                 </div>
-                <h3 className="font-serif font-600 text-[#1B4332] text-lg">{exec.name}</h3>
+                <h3 className="font-serif font-600 text-[#138C32] text-lg">{exec.name}</h3>
                 <p className="text-[#C8973A] font-medium text-sm mt-0.5">{exec.role}</p>
                 <p className="text-[#6B6355] font-mono text-xs tracking-wider mt-1">{exec.class}</p>
               </div>
@@ -542,7 +563,7 @@ function AboutPage() {
           <p className="text-white/70 leading-relaxed mb-8">
             If you attended our secondary school, you belong here. Membership is open to all alumni — there are no barriers, only open arms.
           </p>
-          <button className="px-8 py-4 bg-[#C8973A] text-white font-medium rounded-full hover:bg-[#B5842E] transition-colors">
+          <button className="px-8 py-4 bg-[#e4e406] text-white font-medium rounded-full hover:bg-[#B5842E] transition-colors">
             Apply for Membership
           </button>
         </div>
@@ -616,8 +637,8 @@ function EmpowermentPage() {
           />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto">
-          <p className="text-[#C8973A] font-mono text-xs tracking-[0.4em] uppercase mb-4">GMR Initiative</p>
-          <h1 className="font-serif text-5xl lg:text-6xl font-700 text-[#1B4332] mb-6 leading-tight">
+          <p className="text-[#e4e406] font-mono text-xs tracking-[0.4em] uppercase mb-4">GMR Initiative</p>
+          <h1 className="font-serif text-5xl lg:text-6xl font-700 text-[#138C32] mb-6 leading-tight">
             Empowerment<br />
             <em className="italic font-400">Programs</em>
           </h1>
@@ -637,7 +658,7 @@ function EmpowermentPage() {
                 onClick={() => setActiveProgram(i)}
                 className={`flex items-center gap-2 px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 ${
                   activeProgram === i
-                    ? 'bg-[#1B4332] text-white'
+                    ? 'bg-[#138C32] text-white'
                     : 'text-[#6B6355] hover:text-[#1B4332] hover:bg-[#F0EBE0]'
                 }`}
               >
@@ -1254,12 +1275,12 @@ function GalleryPage() {
 // ─── FOOTER ───────────────────────────────────────────────────────────────────
 function Footer({ onNav }: { onNav: (p: Page) => void }) {
   return (
-    <footer className="bg-[#0F2B1D] text-white pt-16 pb-8 px-6">
+    <footer className="bg-[#138C32] text-white pt-16 pb-8 px-6">
       <div className="max-w-7xl mx-auto">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <GmrLogo size={56} light />
+            <GmrLogo size={100} light />
             <p className="text-white/60 text-sm leading-relaxed mt-4">
               Great Minds Reunited — the official alumni association of our beloved secondary school.
             </p>
@@ -1278,7 +1299,7 @@ function Footer({ onNav }: { onNav: (p: Page) => void }) {
 
           {/* Quick links */}
           <div>
-            <h4 className="font-mono text-xs tracking-widest text-[#C8973A] uppercase mb-4">Navigate</h4>
+            <h4 className="font-mono text-xs tracking-widest text-[#e4e406] uppercase mb-4">Navigate</h4>
             <ul className="space-y-2.5">
               {navItems.map(n => (
                 <li key={n.id}>
@@ -1295,7 +1316,7 @@ function Footer({ onNav }: { onNav: (p: Page) => void }) {
 
           {/* Programs */}
           <div>
-            <h4 className="font-mono text-xs tracking-widest text-[#C8973A] uppercase mb-4">Programs</h4>
+            <h4 className="font-mono text-xs tracking-widest text-[#e4e406] uppercase mb-4">Programs</h4>
             <ul className="space-y-2.5 text-white/60 text-sm">
               {['Skills Forward', 'Entrepreneurship Academy', 'Leadership Pipeline', 'Financial Literacy', 'Mentorship Network'].map(p => (
                 <li key={p}><button onClick={() => onNav('empowerment')} className="hover:text-white transition-colors">{p}</button></li>
@@ -1308,7 +1329,7 @@ function Footer({ onNav }: { onNav: (p: Page) => void }) {
 
           {/* Contact */}
           <div>
-            <h4 className="font-mono text-xs tracking-widest text-[#C8973A] uppercase mb-4">Contact</h4>
+            <h4 className="font-mono text-xs tracking-widest text-[#e4e406] uppercase mb-4">Contact</h4>
             <ul className="space-y-3 text-white/60 text-sm">
               <li className="flex gap-2"><span className="shrink-0">📧</span> info@greatmindsreunited.org</li>
               <li className="flex gap-2"><span className="shrink-0">📞</span> +234 801 234 5678</li>
