@@ -95,9 +95,8 @@ function Nav({ current, onNav }: { current: Page; onNav: (p: Page) => void }) {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white/95 backdrop-blur-sm shadow-sm' : 'bg-transparent'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-sm shadow-sm' : 'bg-transparent'
+        }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16 lg:h-20">
         {/* Logo wordmark */}
@@ -118,13 +117,12 @@ function Nav({ current, onNav }: { current: Page; onNav: (p: Page) => void }) {
             <li key={item.id}>
               <button
                 onClick={() => onNav(item.id)}
-                className={`px-4 py-2 text-sm font-medium tracking-wide transition-all duration-200 rounded-full ${
-                  current === item.id
-                    ? 'bg-[#138C32] text-[#e4e406]'
-                    : scrolled || current !== 'home'
+                className={`px-4 py-2 text-sm font-medium tracking-wide transition-all duration-200 rounded-full ${current === item.id
+                  ? 'bg-[#138C32] text-[#e4e406]'
+                  : scrolled || current !== 'home'
                     ? 'text-[#138C32] hover:text-[#e4e406] hover:bg-[#138C32]'
                     : 'text-[#e4e406] hover:text-[#e4e406] hover:bg-[#138C32]'
-                }`}
+                  }`}
               >
                 {item.label}
               </button>
@@ -161,9 +159,8 @@ function Nav({ current, onNav }: { current: Page; onNav: (p: Page) => void }) {
             <button
               key={item.id}
               onClick={() => { onNav(item.id); setMenuOpen(false) }}
-              className={`block w-full text-left px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
-                current === item.id ? 'bg-[#138C32] text-[#e4e406]' : 'text-[#138C32] hover:bg-[#e4e406]'
-              }`}
+              className={`block w-full text-left px-4 py-3 text-sm font-medium rounded-lg transition-colors ${current === item.id ? 'bg-[#138C32] text-[#e4e406]' : 'text-[#138C32] hover:bg-[#e4e406]'
+                }`}
             >
               {item.label}
             </button>
@@ -206,7 +203,7 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
           </div>
           <p className="text-[#e4e406] font-mono text-xs tracking-[0.4em] uppercase mb-5">
             Sanngo Secondary School Agege<br />
-              <em className="italic font-400">(2005 Alumni Network)</em>
+            <em className="italic font-400">(2005 Alumni Network)</em>
           </p>
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-900 text-white leading-[1.05] mb-6">
             Great Minds<br />
@@ -423,12 +420,17 @@ function HomePage({ onNav }: { onNav: (p: Page) => void }) {
 // ─── ABOUT PAGE ───────────────────────────────────────────────────────────────
 function AboutPage() {
   const executives = [
-    { name: 'Dr. Chukwuemeka Eze', role: 'President', class: "Class of '05", img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&auto=format' },
-    { name: 'Mrs. Funmilayo Adeyemi', role: 'Vice President', class: "Class of '07", img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop&auto=format' },
-    { name: 'Mr. Seun Oladipo', role: 'General Secretary', class: "Class of '09", img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&auto=format' },
-    { name: 'Ms. Ngozi Okafor', role: 'Financial Secretary', class: "Class of '10", img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop&auto=format' },
-    { name: 'Mr. Babatunde Lawal', role: 'PRO', class: "Class of '11", img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=300&fit=crop&auto=format' },
-    { name: 'Dr. Amaka Nwosu', role: 'Welfare Officer', class: "Class of '06", img: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&h=300&fit=crop&auto=format' },
+    { name: 'Bldr. Tolulope Agbeniyi', role: 'Founding Member', class: "Class of '05", img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&auto=format' },
+    { name: 'Mr. Bamgbopa Oluwaseun Sunday', role: 'Founding Member', class: "Class of '07", img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop&auto=format' },
+    { name: 'Mr. Akinola Olusola', role: 'Founding Member & Admin', class: "Class of '09", img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&auto=format' },
+    { name: 'Mr. Sofoluwe Gbenga', role: 'Founding Member', class: "Class of '10", img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop&auto=format' },
+    { name: 'Mr. Oni Adewumi', role: 'Founding Member', class: "Class of '11", img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=300&fit=crop&auto=format' },
+    { name: 'Mr. Oriyomi Sikiru', role: 'Founding Member', class: "Class of '06", img: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&h=300&fit=crop&auto=format' },
+    { name: 'Dr. Oguntolu Moses', role: 'Founding Member', class: "Class of '06", img: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&h=300&fit=crop&auto=format' },
+    { name: 'Mrs. Yetunde', role: 'Admin', class: "Class of '06", img: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&h=300&fit=crop&auto=format' },
+    { name: 'Mrs. Oriyomi', role: 'Admin', class: "Class of '06", img: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&h=300&fit=crop&auto=format' },
+    { name: 'Mr. Musa', role: 'Admin', class: "Class of '06", img: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&h=300&fit=crop&auto=format' },
+    { name: 'Mrs. Kubura', role: 'Admin', class: "Class of '06", img: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&h=300&fit=crop&auto=format' },
   ]
 
   return (
@@ -454,7 +456,93 @@ function AboutPage() {
       {/* History */}
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-start">
+
           <div>
+            <p className="text-[#e4e406] font-mono text-xs tracking-[0.35em] uppercase mb-4">Our History</p>
+            <h2 className="font-serif text-4xl font-700 text-[#138C32] mb-6 leading-tight">
+              How Great Minds<br />
+              <em className="italic font-400">came together</em>
+            </h2>
+            <div
+              className="space-y-4 text-[#6B6355] leading-relaxed max-h-[400px] overflow-y-auto pr-4 history-scroll"
+              style={{
+                maskImage: 'linear-gradient(to bottom, transparent 0%, black 24px, black calc(100% - 24px), transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 24px, black calc(100% - 24px), transparent 100%)',
+              }}
+            >
+              <p>
+                The history of GMR (Great Minds Reunited) dates back to 2015, when the idea of creating a close-knit group of friends was first conceived.
+                The original idea was initiated by Bamgbopa Oluwaseun Sunday, Akinola Olusola, and Sofoluwe Gbenga, and was subsequently brought to the attention of Tolulope Agbeniyi.
+                However, as arrangements and plans progressed, circumstances and personal schedules made it difficult for the original initiators to remain actively involved in the early stages of establishing the group.
+                As a result, Tolulope Agbeniyi, together with Oni Adewumi, Oriyomi Sikiru, and Ogun Moses, took the initiative to bring the idea to life. At that time, the group was known as “League of Friends.”
+              </p>
+              <p>
+                <h3 className="font-serif font-600 font-bold text-[#138C32] mb-1">The Beginning – League of Friends</h3>
+                In its early years, the group was built around friendship, brotherhood, mutual support, and the desire to know one another more deeply.
+
+                The group held physical meetings quarterly, rotating the meetings among the homes of the four members. This meant that, over the course of a year, each member had the opportunity to host the group.
+
+                These gatherings were more than just social meetings. They were intended to strengthen friendships, build lasting bonds, encourage one another, provide mutual support, and promote genuine brotherly love.
+
+                Over time, the relationships extended beyond the members themselves. Our fiancées and wives also began developing friendships and connections with one another, gradually creating a wider sense of family within the group.
+              </p>
+              <div>
+                <h3 className="font-serif font-600 font-bold text-[#138C32] mb-1">The Transition to GMR</h3>
+                <p>After several years, the quarterly physical meetings became increasingly difficult to sustain. The geographical distance between members, together with the financial and logistical costs involved in travelling and hosting meetings, began to discourage regular physical gatherings.</p><br />
+
+                <p>Recognising these challenges, the group decided to embrace an online platform. This presented an opportunity not only to maintain the existing relationships but also to expand the family by welcoming more friends and like-minded individuals particularly alumni of Sanngo Senior Secondary School 2005 Set. </p><br />
+
+                <p>It was during this period of transformation that the group was renamed <strong className="font-bold text-[#138C32]">GMR – Great Minds Reunited</strong>.</p><br />
+
+                <p>The name Great Minds Reunited was introduced by the first set of administrators of the group, led by our late sister, Omoyele Balikis,Agbeniyi Tolu, Oluwaseun Bamgbopa, Akinola Olusola and Moses Oguntolu</p><br />
+
+                <p>The new name represented the vision of bringing great minds and old friends together, regardless of distance, while creating a stronger and more inclusive family.</p>
+              </div>
+
+              <div>
+                <h3 className="font-serif font-600 font-bold text-[#138C32] mb-1">Our Constitution and Values</h3>
+
+                <p>From its early days, the group recognised the importance of having structure, accountability, and shared values. An existing constitution was therefore adopted to guide the behaviour, responsibilities, activities, and general operations of the group.</p><br />
+
+                <p>The constitution has continued to provide a framework for maintaining respect, unity, discipline, friendship, and mutual responsibility among members.</p>
+              </div>
+
+              <div>
+                <h3 className="font-serif font-600 font-bold text-[#138C32] mb-1">The Growth of GMR</h3>
+                <p>What began with just four founding members has, by the grace of God, grown into a much larger family of over 80 members.</p><br />
+
+                <p>This remarkable growth is a testament to the strength of the original vision and the commitment of successive members and yearly nominated administrators of the group who all have continued to nurture and develop the group.</p><br />
+
+                <p>GMR has evolved from a small circle of friends meeting physically in one another's homes into a wider family connected by friendship, unity, support, shared experiences, and a common desire to see one another succeed.</p><br />
+              </div>
+
+              <div>
+                <h3 className="font-serif font-600 font-bold text-[#138C32] mb-1">Our Founding Members</h3>
+
+                <p>In recognition of the history and origins of GMR, those who were instrumental in bringing the original idea to life in 2015 are recognised as the Founding Members of the group.</p><br />
+
+                <p>Their vision and initiative laid the foundation upon which the GMR family that exists today was built.</p><br />
+
+                <p>From League of Friends to Great Minds Reunited, the journey has been one of friendship, growth, resilience, unity, family and one of many exploits.</p><br />
+
+                <p>May GMR continue to grow from strength to strength, and may the bonds that brought us together in 2015 continue to unite us for many years to come.</p><br />
+              </div>
+
+              <div>
+                <p>Great Minds Reunited – GMR </p>
+                <p>Together we do great exploits</p>
+              </div>
+
+              <div className="font-bold text-[#138C32]">
+                Written By <br />
+                Bldr. Tolulope Agbeniyi
+              </div>
+            </div>
+          </div>
+
+
+
+          {/* <div>
             <p className="text-[#e4e406] font-mono text-xs tracking-[0.35em] uppercase mb-4">Our History</p>
             <h2 className="font-serif text-4xl font-700 text-[#138C32] mb-6 leading-tight">
               How Great Minds<br />
@@ -462,7 +550,13 @@ function AboutPage() {
             </h2>
             <div className="space-y-4 text-[#6B6355] leading-relaxed">
               <p>
-                Great Minds Reunited was founded in 2024 by a small group of passionate alumni who refused to let the bonds of their school years fade into memory. What started as an informal WhatsApp group quickly evolved into a structured organization with a bold mandate.
+                The history of GMR (Great Minds Reunited) dates back to 2015, when the idea of creating a close-knit group of friends was first conceived.
+
+                The original idea was initiated by Bamgbopa Oluwaseun Sunday, Akinola Olusola, and Sofoluwe Gbenga, and was subsequently brought to the attention of Tolulope Agbeniyi.
+
+                However, as arrangements and plans progressed, circumstances and personal schedules made it difficult for the original initiators to remain actively involved in the early stages of establishing the group.
+
+                As a result, Tolulope Agbeniyi, together with Oni Adewumi, Oriyomi Sikiru, and Ogun Moses, took the initiative to bring the idea to life. At that time, the group was known as “League of Friends.”
               </p>
               <p>
                 Our school produced remarkable individuals — doctors, lawyers, entrepreneurs, artists, engineers, and public servants. Yet many of us went years without connection after graduation. GMR was created to change that, to rebuild and sustain the network that once formed naturally within our school walls.
@@ -471,14 +565,14 @@ function AboutPage() {
                 Today, we are proud to count over 240 active members spanning 18 graduating classes, operating chapters across major Nigerian cities and in the diaspora.
               </p>
             </div>
-          </div>
+          </div> */}
           <div className="space-y-5">
             {[
-              { year: '2024', title: 'GMR Founded', desc: 'Inaugural meeting of 28 alumni in Lagos. Constitution drafted and executives elected.' },
-              { year: '2024', title: 'First Reunion', desc: 'Over 80 alumni gathered for the inaugural reunion dinner, reconnecting across 15 years of graduating classes.' },
-              { year: '2025', title: 'Empowerment Initiative Launched', desc: "First cohort of our Skills Forward program graduated 35 members with certified digital skills." },
-              { year: '2025', title: 'Business Directory Goes Live', desc: 'Member business portal launched with 40+ registered enterprises, facilitating intra-community commerce.' },
-              { year: '2026', title: 'Diaspora Chapter Opened', desc: 'GMR-UK chapter established, connecting alumni across London, Manchester, and Birmingham.' },
+              { year: '2015', title: 'GMR Founded', desc: 'Inaugural meeting of 7 alumni using the house of one of the members.' },
+              { year: '2021', title: 'First Reunion', desc: 'Over 30 alumni gathered for the inaugural reunion dinner, reconnecting each other after 16 years of graduating.' },
+              { year: '2021', title: 'Empowerment Initiative Launched', desc: "GMR Launched the first empowerment by supporting and empowering more than 3 alumni in growing their businesse." },
+              // { year: '2025', title: 'Business Directory Goes Live', desc: 'Member business portal launched with 40+ registered enterprises, facilitating intra-community commerce.' },
+              { year: '2026', title: 'Diaspora Chapter Opened', desc: 'GMR-DIASPORA chapter established, connecting alumni across The UK, France, Australia and the rest of the world.' },
             ].map(item => (
               <div key={item.year + item.title} className="flex gap-4">
                 <div className="shrink-0">
@@ -503,13 +597,13 @@ function AboutPage() {
             <div className="bg-[#138C32] p-8 rounded-2xl">
               <div className="text-[#e4e406] font-mono text-xs tracking-widest uppercase mb-4">Mission</div>
               <p className="text-white/90 font-serif text-lg leading-relaxed italic">
-                "To unite, empower, and inspire alumni of our secondary school through meaningful connections, mutual support, and impactful programs."
+                "We are one body, that should be ready to grow in truth, honesty, love and harmony. Ready to help one another, in as much as we keep our fire of transparency burning."
               </p>
             </div>
             <div className="bg-white p-8 rounded-2xl border border-[#DDD5C4]">
               <div className="text-[#e4e406] font-mono text-xs tracking-widest uppercase mb-4">Vision</div>
               <p className="text-[#138C32] font-serif text-lg leading-relaxed italic">
-                "A thriving, self-sustaining alumni community that serves as a catalyst for individual success and collective progress."
+                "Bringing together one love, bond and growth in all spheres among ourselves. And create our set being the most excellent from SOSSA."
               </p>
             </div>
             <div className="bg-[#e4e406] p-8 rounded-2xl">
@@ -537,7 +631,7 @@ function AboutPage() {
               Our elected executives serve two-year terms and are drawn from across our graduating classes.
             </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-4 lg:grid-cols-3 gap-8">
             {executives.map(exec => (
               <div key={exec.name} className="group text-center">
                 <div className="relative w-32 h-32 mx-auto mb-4">
@@ -549,7 +643,7 @@ function AboutPage() {
                 </div>
                 <h3 className="font-serif font-600 text-[#138C32] text-lg">{exec.name}</h3>
                 <p className="text-[#C8973A] font-medium text-sm mt-0.5">{exec.role}</p>
-                <p className="text-[#6B6355] font-mono text-xs tracking-wider mt-1">{exec.class}</p>
+                {/* <p className="text-[#6B6355] font-mono text-xs tracking-wider mt-1">{exec.class}</p> */}
               </div>
             ))}
           </div>
@@ -575,55 +669,228 @@ function AboutPage() {
 // ─── EMPOWERMENT PAGE ─────────────────────────────────────────────────────────
 function EmpowermentPage() {
   const [activeProgram, setActiveProgram] = useState(0)
+  const [comingSoonTab, setComingSoonTab] = useState<number | null>(null)
 
-  const programs = [
-    {
-      title: 'Skills Forward',
-      tag: 'Digital & Tech',
-      icon: '💻',
-      status: 'Enrolling Now',
-      duration: '12 Weeks',
-      cohort: 'Cohort 3 · Sept 2026',
-      desc: 'A comprehensive digital skills bootcamp covering web design, social media management, data entry, and digital marketing. Certified by the Lagos State Employment Trust Fund.',
-      outcomes: ['Digital literacy certification', 'Portfolio development', 'Job placement support', 'LinkedIn profile optimization'],
-      image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&h=450&fit=crop&auto=format',
-    },
-    {
-      title: 'Entrepreneurship Academy',
-      tag: 'Business',
-      icon: '🚀',
-      status: 'Applications Open',
-      duration: '8 Weeks',
-      cohort: 'Cohort 2 · Oct 2026',
-      desc: 'From idea to execution — this program equips aspiring alumni entrepreneurs with business plan writing, access to micro-funding, and one-on-one mentorship from successful GMR business owners.',
-      outcomes: ['Business plan certification', 'Access to GMR seed fund (₦100k–₦500k)', 'Mentor assignment', 'Market entry strategy'],
-      image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&h=450&fit=crop&auto=format',
-    },
-    {
-      title: 'Leadership Pipeline',
-      tag: 'Leadership',
-      icon: '🏛️',
-      status: 'Coming Soon',
-      duration: '6 Months',
-      cohort: 'Cohort 1 · Jan 2027',
-      desc: 'A flagship leadership development program that prepares high-potential alumni for senior roles in their industries and in community service through intensive coaching, workshops, and exposure.',
-      outcomes: ['Certified leadership competencies', 'Executive network access', 'Sponsored conference attendance', 'Alumni leadership award'],
-      image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=700&h=450&fit=crop&auto=format',
-    },
-    {
-      title: 'Financial Literacy Workshop',
-      tag: 'Finance',
-      icon: '💰',
-      status: 'Recurring · Monthly',
-      duration: '2 Days',
-      cohort: 'Every First Weekend',
-      desc: 'Free monthly workshops covering personal finance, investment basics, pension planning, and understanding the Nigerian capital market. Open to all GMR members and their families.',
-      outcomes: ['Investment fundamentals', 'Budgeting toolkit', 'Stock market intro', 'Access to GMR cooperative'],
-      image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&h=450&fit=crop&auto=format',
-    },
-  ]
+const handleTabClick = (i: number) => {
+  if (i === 0) {
+    setActiveProgram(i)
+    setComingSoonTab(null)
+    return
+  }
+  // Disabled tab — show "coming soon" briefly instead of switching
+  setComingSoonTab(i)
+  setTimeout(() => setComingSoonTab(null), 2000)
+}
 
-  const p = programs[activeProgram]
+  const categories = [
+  {
+    tag: 'Business',
+    icon: '💻',
+    label: 'Empowerment Programs',
+    items: [
+      {
+        title: 'Web Design Bootcamp',
+        status: 'Enrolling Now',
+        duration: '12 Weeks',
+        cohort: 'Cohort 3 · Sept 2026',
+        desc: 'Learn HTML, CSS, JavaScript and modern frameworks to build real-world websites.',
+        image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&h=450&fit=crop&auto=format',
+      },
+      {
+        title: 'Social Media Management',
+        status: 'Enrolling Now',
+        duration: '6 Weeks',
+        cohort: 'Cohort 3 · Sept 2026',
+        desc: 'Master content strategy, analytics, and brand growth across platforms.',
+        image: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=700&h=450&fit=crop&auto=format',
+      },
+      {
+        title: 'Data Entry & Analysis',
+        status: 'Enrolling Now',
+        duration: '4 Weeks',
+        cohort: 'Cohort 3 · Sept 2026',
+        desc: 'Build core spreadsheet, data cleaning, and reporting skills for office roles.',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&h=450&fit=crop&auto=format',
+      },
+      {
+        title: 'Digital Marketing Essentials',
+        status: 'Enrolling Now',
+        duration: '8 Weeks',
+        cohort: 'Cohort 3 · Sept 2026',
+        desc: 'Understand SEO, paid ads, and campaign strategy to grow any business online.',
+        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&h=450&fit=crop&auto=format',
+      },
+    ],
+  },
+  {
+    tag: 'Business',
+    icon: '🚀',
+    label: 'Entrepreneurship Academy',
+    items: [
+      {
+        title: 'Business Plan Writing',
+        status: 'Applications Open',
+        duration: '2 Weeks',
+        cohort: 'Cohort 2 · Oct 2026',
+        desc: 'Turn your idea into a fundable, structured business plan.',
+        image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&h=450&fit=crop&auto=format',
+      },
+      {
+        title: 'Access to Micro-Funding',
+        status: 'Applications Open',
+        duration: 'Ongoing',
+        cohort: 'Rolling',
+        desc: 'Apply for GMR seed funding between ₦100k and ₦500k for qualifying ventures.',
+        image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=700&h=450&fit=crop&auto=format',
+      },
+      {
+        title: 'Mentorship Matching',
+        status: 'Applications Open',
+        duration: '8 Weeks',
+        cohort: 'Cohort 2 · Oct 2026',
+        desc: 'Get paired one-on-one with a successful GMR business owner in your field.',
+        image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&h=450&fit=crop&auto=format',
+      },
+      {
+        title: 'Market Entry Strategy',
+        status: 'Applications Open',
+        duration: '3 Weeks',
+        cohort: 'Cohort 2 · Oct 2026',
+        desc: 'Learn how to validate, price, and launch into new markets confidently.',
+        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=700&h=450&fit=crop&auto=format',
+      },
+    ],
+  },
+  {
+    tag: 'Leadership',
+    icon: '🏛️',
+    label: 'Leadership Pipeline',
+    items: [
+      {
+        title: 'Executive Coaching',
+        status: 'Coming Soon',
+        duration: '6 Months',
+        cohort: 'Cohort 1 · Jan 2027',
+        desc: 'One-on-one coaching sessions with senior industry executives.',
+        image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=700&h=450&fit=crop&auto=format',
+      },
+      {
+        title: 'Workshops & Simulations',
+        status: 'Coming Soon',
+        duration: '6 Months',
+        cohort: 'Cohort 1 · Jan 2027',
+        desc: 'Hands-on leadership simulations covering crisis management and strategy.',
+        image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&h=450&fit=crop&auto=format',
+      },
+      {
+        title: 'Executive Network Access',
+        status: 'Coming Soon',
+        duration: 'Ongoing',
+        cohort: 'Cohort 1 · Jan 2027',
+        desc: 'Gain access to a curated network of alumni in senior leadership roles.',
+        image: 'https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=700&h=450&fit=crop&auto=format',
+      },
+      {
+        title: 'Conference Sponsorship',
+        status: 'Coming Soon',
+        duration: 'Annual',
+        cohort: 'Cohort 1 · Jan 2027',
+        desc: 'Selected participants receive sponsored attendance to major industry conferences.',
+        image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&h=450&fit=crop&auto=format',
+      },
+    ],
+  },
+  {
+    tag: 'Finance',
+    icon: '💰',
+    label: 'Financial Literacy Workshop',
+    items: [
+      {
+        title: 'Personal Finance Basics',
+        status: 'Recurring · Monthly',
+        duration: '1 Day',
+        cohort: 'Every First Weekend',
+        desc: 'Budgeting, saving, and debt management fundamentals for everyday life.',
+        image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&h=450&fit=crop&auto=format',
+      },
+      {
+        title: 'Investment Fundamentals',
+        status: 'Recurring · Monthly',
+        duration: '1 Day',
+        cohort: 'Every First Weekend',
+        desc: 'Understand stocks, bonds, and mutual funds within the Nigerian market.',
+        image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=700&h=450&fit=crop&auto=format',
+      },
+      {
+        title: 'Pension Planning',
+        status: 'Recurring · Monthly',
+        duration: '1 Day',
+        cohort: 'Every First Weekend',
+        desc: 'Learn how to plan and optimise your retirement savings account (RSA).',
+        image: 'https://images.unsplash.com/photo-1508385082359-f38ae991e8f2?w=700&h=450&fit=crop&auto=format',
+      },
+      {
+        title: 'GMR Cooperative Access',
+        status: 'Recurring · Monthly',
+        duration: 'Ongoing',
+        cohort: 'Open Enrollment',
+        desc: 'Join the GMR members-only savings and loan cooperative scheme.',
+        image: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=700&h=450&fit=crop&auto=format',
+      },
+    ],
+  },
+]
+
+const c = categories[activeProgram]
+
+  // const programs = [
+  //   {
+  //     title: 'Empowerment Programs',
+  //     tag: 'Digital & Tech',
+  //     icon: '💻',
+  //     status: 'Enrolling Now',
+  //     duration: '12 Weeks',
+  //     cohort: 'Cohort 3 · Sept 2026',
+  //     desc: 'A comprehensive digital skills bootcamp covering web design, social media management, data entry, and digital marketing. Certified by the Lagos State Employment Trust Fund.',
+  //     outcomes: ['Digital literacy certification', 'Portfolio development', 'Job placement support', 'LinkedIn profile optimization'],
+  //     image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&h=450&fit=crop&auto=format',
+  //   },
+  //   {
+  //     title: 'Entrepreneurship Academy',
+  //     tag: 'Business',
+  //     icon: '🚀',
+  //     status: 'Applications Open',
+  //     duration: '8 Weeks',
+  //     cohort: 'Cohort 2 · Oct 2026',
+  //     desc: 'From idea to execution — this program equips aspiring alumni entrepreneurs with business plan writing, access to micro-funding, and one-on-one mentorship from successful GMR business owners.',
+  //     outcomes: ['Business plan certification', 'Access to GMR seed fund (₦100k–₦500k)', 'Mentor assignment', 'Market entry strategy'],
+  //     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&h=450&fit=crop&auto=format',
+  //   },
+  //   {
+  //     title: 'Leadership Pipeline',
+  //     tag: 'Leadership',
+  //     icon: '🏛️',
+  //     status: 'Coming Soon',
+  //     duration: '6 Months',
+  //     cohort: 'Cohort 1 · Jan 2027',
+  //     desc: 'A flagship leadership development program that prepares high-potential alumni for senior roles in their industries and in community service through intensive coaching, workshops, and exposure.',
+  //     outcomes: ['Certified leadership competencies', 'Executive network access', 'Sponsored conference attendance', 'Alumni leadership award'],
+  //     image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=700&h=450&fit=crop&auto=format',
+  //   },
+  //   {
+  //     title: 'Financial Literacy Workshop',
+  //     tag: 'Finance',
+  //     icon: '💰',
+  //     status: 'Recurring · Monthly',
+  //     duration: '2 Days',
+  //     cohort: 'Every First Weekend',
+  //     desc: 'Free monthly workshops covering personal finance, investment basics, pension planning, and understanding the Nigerian capital market. Open to all GMR members and their families.',
+  //     outcomes: ['Investment fundamentals', 'Budgeting toolkit', 'Stock market intro', 'Access to GMR cooperative'],
+  //     image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&h=450&fit=crop&auto=format',
+  //   },
+  // ]
+
+  // const p = programs[activeProgram]
 
   return (
     <div className="pt-20">
@@ -648,29 +915,102 @@ function EmpowermentPage() {
         </div>
       </section>
 
+
       {/* Program tabs */}
+<section className="sticky top-16 z-30 bg-white border-b border-[#DDD5C4] px-6">
+  <div className="max-w-7xl mx-auto overflow-x-auto">
+    <div className="flex gap-1 py-3 min-w-max">
+      {categories.map((cat, i) => (
+        <div key={cat.label} className="relative">
+          <button
+            onClick={() => handleTabClick(i)}
+            className={`flex items-center gap-2 px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 ${
+              activeProgram === i
+                ? 'bg-[#138C32] text-white'
+                : i === 0
+                ? 'text-[#6B6355] hover:text-[#1B4332] hover:bg-[#F0EBE0]'
+                : 'text-[#6B6355]/40 cursor-not-allowed hover:bg-[#F0EBE0]/50'
+            }`}
+          >
+            <span>{cat.icon}</span>
+            {cat.label}
+            {i !== 0 && (
+              <span className="ml-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#C8973A]/15 text-[#C8973A]">
+                Soon
+              </span>
+            )}
+          </button>
+
+          {/* Coming soon tooltip */}
+          {comingSoonTab === i && (
+            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-3 py-1.5 bg-[#1B4332] text-white text-xs font-mono rounded-lg whitespace-nowrap shadow-lg z-40 animate-in fade-in">
+              🚧 Coming Soon
+              <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#1B4332] rotate-45" />
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+      {/* Program tabs
       <section className="sticky top-16 z-30 bg-white border-b border-[#DDD5C4] px-6">
         <div className="max-w-7xl mx-auto overflow-x-auto">
           <div className="flex gap-1 py-3 min-w-max">
-            {programs.map((prog, i) => (
+            {categories.map((prog, i) => (
               <button
-                key={prog.title}
+                key={prog.tag}
                 onClick={() => setActiveProgram(i)}
-                className={`flex items-center gap-2 px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 ${
-                  activeProgram === i
-                    ? 'bg-[#138C32] text-white'
-                    : 'text-[#6B6355] hover:text-[#1B4332] hover:bg-[#F0EBE0]'
-                }`}
+                className={`flex items-center gap-2 px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 ${activeProgram === i
+                  ? 'bg-[#138C32] text-white'
+                  : 'text-[#6B6355] hover:text-[#1B4332] hover:bg-[#F0EBE0]'
+                  }`}
               >
                 <span>{prog.icon}</span>
-                {prog.title}
+                {prog.tag}
               </button>
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
-      {/* Active program detail */}
+
+      {/* Active category detail grid */}
+<section className="py-16 px-6">
+  <div className="max-w-7xl mx-auto">
+    <div className="flex items-center gap-3 mb-10">
+      <span className="px-3 py-1 bg-[#1B4332]/10 text-[#1B4332] font-mono text-xs rounded-full">{c.tag}</span>
+      <h2 className="font-serif text-3xl font-700 text-[#1B4332]">{c.label}</h2>
+    </div>
+
+    <div className="grid md:grid-cols-2 gap-8">
+      {c.items.map((item) => (
+        <div key={item.title} className="bg-white border border-[#DDD5C4] rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
+          <div className="aspect-[3/2] overflow-hidden">
+            <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+          </div>
+          <div className="p-6">
+            {/* <span className={`inline-block mb-3 px-3 py-1 font-mono text-xs rounded-full ${item.status.includes('Enrolling') || item.status.includes('Open') ? 'bg-green-100 text-green-700' : item.status.includes('Recurring') ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>
+              {item.status}
+            </span> */}
+            <h3 className="font-serif text-xl font-600 text-[#1B4332] mb-2">{item.title}</h3>
+            {/* <div className="flex gap-4 text-sm text-[#6B6355] font-mono mb-3">
+              <span>⏱ {item.duration}</span>
+              <span>📅 {item.cohort}</span>
+            </div> */}
+            <p className="text-[#6B6355] leading-relaxed text-sm mb-5">{item.desc}</p>
+            {/* <button className="px-5 py-2 bg-[#1B4332] text-white text-sm font-medium rounded-full hover:bg-[#15372A] transition-colors">
+              Apply Now
+            </button> */}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+      {/* Active program detail
       <section className="py-16 px-6">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-start">
           <div>
@@ -710,7 +1050,7 @@ function EmpowermentPage() {
             <img src={p.image} alt={p.title} className="w-full h-full object-cover" />
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Impact numbers */}
       <section className="py-16 bg-[#1B4332] px-6">
@@ -718,12 +1058,12 @@ function EmpowermentPage() {
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl font-700 text-white">Program Impact So Far</h2>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-8 text-center">
             {[
-              { n: '175', label: 'Alumni Trained' },
-              { n: '₦8.2M', label: 'Seed Funding Disbursed' },
-              { n: '82%', label: 'Job Placement Rate' },
-              { n: '23', label: 'New Businesses Launched' },
+              { n: 'Over 6', label: 'Business Empowered' },
+              { n: 'Over ₦2.5M', label: 'Empowerment Fund Disbursed' },
+              // { n: 'Over 82%', label: 'Job Placement Rate' },
+              { n: '3', label: 'New Businesses Launched' },
             ].map(item => (
               <div key={item.label}>
                 <div className="font-serif text-4xl font-700 text-[#C8973A] mb-2">{item.n}</div>
@@ -837,9 +1177,8 @@ function BusinessesPage() {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-150 ${
-                  filter === cat ? 'bg-[#1B4332] text-white' : 'bg-[#F0EBE0] text-[#6B6355] hover:bg-[#E5DDD0]'
-                }`}
+                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-150 ${filter === cat ? 'bg-[#1B4332] text-white' : 'bg-[#F0EBE0] text-[#6B6355] hover:bg-[#E5DDD0]'
+                  }`}
               >
                 {cat}
               </button>
@@ -1082,9 +1421,8 @@ function TalksPage() {
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`px-4 py-1.5 rounded-full text-xs font-medium capitalize transition-all duration-150 ${
-                filter === f ? 'bg-[#1B4332] text-white' : 'bg-[#F0EBE0] text-[#6B6355] hover:bg-[#E5DDD0]'
-              }`}
+              className={`px-4 py-1.5 rounded-full text-xs font-medium capitalize transition-all duration-150 ${filter === f ? 'bg-[#1B4332] text-white' : 'bg-[#F0EBE0] text-[#6B6355] hover:bg-[#E5DDD0]'
+                }`}
             >
               {f === 'all' ? 'All Sessions' : typeLabel[f] + 's'}
             </button>
